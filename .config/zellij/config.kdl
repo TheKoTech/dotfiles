@@ -1,5 +1,12 @@
 mouse_mode true
 theme "catpuccin-frappe"
+pane_frames false
+
+// resurrect sessions (panes/tabs/cwds/commands) from disk after they exit
+session_serialization true
+// also restore what was on screen, not just the pane layout
+serialize_pane_viewport true
+scrollback_lines_to_serialize 1000
 
 keybinds {
     pane {
@@ -8,5 +15,17 @@ keybinds {
         bind "-" { NewPane "Down"; }
         bind "_" { NewPane "Down"; }
     }
-
+    // Ctrl o, b: collapse/expand the zellij-status-sidebar plugin from anywhere, not just while
+    // it has focus. No --plugin target: a keybind-sourced pipe has no CLI process waiting on the
+    // other end, so broadcasting is safe (other plugins just ignore an unrecognized pipe name)
+    // and sidesteps having to keep this in sync with the sidebar's own plugin configuration,
+    // which a targeted match would require.
+    session {
+        bind "b" {
+            MessagePlugin {
+                name "toggle-collapse"
+            }
+            SwitchToMode "Normal"
+        }
+    }
 }

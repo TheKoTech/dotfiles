@@ -68,6 +68,36 @@ lfcd () {
     cd "$(command lf -print-last-dir "$@")"
 }
 
+# Browse ~/Repos with lf, then attach/resurrect/create a per-project zellij
+# session (named after the path under ~/Repos) using the "dev" layout.
+# If already inside zellij, switches the current client's session instead
+# of nesting; otherwise attaches (or creates) directly. The calling shell's
+# cwd is never changed, so returning to the previous session keeps its path.
+lfzj () {
+    local dir
+    dir="$(command lf -print-last-dir ~/Repos)" || return
+    [[ -z "$dir" ]] && return
+
+    local base="$HOME/Repos" name
+    if [[ "$dir" == "$base"/* ]]; then
+        name="${dir#$base/}"
+    elif [[ "$dir" == "$base" ]]; then
+        name="repos"
+    else
+        name="${dir#$HOME/}"
+    fi
+    name="${name//\//_}"
+
+    if [[ -n "$ZELLIJ" ]]; then
+        zellij action switch-session "$name" --layout dev --cwd "$dir"
+    elif zellij list-sessions -s 2>/dev/null | grep -qx "$name"; then
+        zellij attach "$name"
+    else
+        # subshell so the calling shell's cwd is left untouched
+        (cd "$dir" && zellij --session "$name" --layout dev)
+    fi
+}
+
 update() {
     paru -Syu --noconfirm
 }
@@ -160,6 +190,3 @@ case ":$PATH:" in
 esac
 # pnpm end
 
-# anthropic
-export ANTHROPIC_BASE_URL="https://pass.v-span.ru:8443"
-export ENABLE_TOOL_SEARCH=true

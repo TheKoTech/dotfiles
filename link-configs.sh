@@ -78,6 +78,8 @@ link ".config/waybar/" "style.css"
 
 link ".config/zellij/" "config.kdl"
 link ".config/zellij/layouts/" "default.kdl"
+link ".config/zellij/layouts/" "dev.kdl"
+link ".config/zellij/layouts/" "dev-zss.kdl"
 
 link ".config/zed/snippets/" "typescript.json"
 link ".config/zed/themes/" "sublime-material-theme.json"

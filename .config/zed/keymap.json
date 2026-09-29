@@ -13,21 +13,22 @@
   {
     "context": "Editor",
     "bindings": {
-      "alt-shift-f": "editor::Format"
-    }
+      "alt-shift-f": "editor::Format",
+    },
   },
   {
     "context": "Pane",
     "bindings": {
       "alt-left": "pane::GoBack",
-      "alt-right": "pane::GoForward"
-    }
+      "alt-right": "pane::GoForward",
+    },
   },
   {
     "bindings": {
       "alt-1": "workspace::ToggleLeftDock",
       "alt-2": "workspace::ToggleBottomDock",
       "alt-3": "workspace::ToggleRightDock",
+      "alt-0": "multi_workspace::ToggleWorkspaceSidebar",
 
       "alt-]": "pane::ActivateNextItem",
       "alt-[": "pane::ActivatePreviousItem",
@@ -38,8 +39,8 @@
       "ctrl-shift-q": "workspace::NewSearch",
       "ctrl-k q": "workspace::ToggleVimMode",
       "ctrl-q": ["workspace::SendKeystrokes", ""], // disables bind "zed: quit"
-      "ctrl-shift-w": ["workspace::SendKeystrokes", ""] // disables bind "workspace::CloseWindow"
-    }
+      "ctrl-shift-w": ["workspace::SendKeystrokes", ""], // disables bind "workspace::CloseWindow"
+    },
   },
 
   // ==================
@@ -60,8 +61,8 @@
       // "ctrl-w": "pane::CloseActiveItem",
       "ctrl-shift-v": "editor::Paste",
       "ctrl-shift-c": "editor::Copy",
-      "ctrl-s": "workspace::Save"
-    }
+      "ctrl-s": "workspace::Save",
+    },
   },
 
   // Sneak
@@ -76,46 +77,46 @@
       "t": ["vim::PushFindForward", { "before": true, "multiline": true }],
       "shift-f": [
         "vim::PushFindBackward",
-        { "after": false, "multiline": true }
+        { "after": false, "multiline": true },
       ],
       "shift-t": [
         "vim::PushFindBackward",
-        { "after": true, "multiline": true }
+        { "after": true, "multiline": true },
       ],
-      "\\ r": "workspace::Reload" // temp
-    }
+      "\\ r": "workspace::Reload", // temp
+    },
   },
 
   // Surround
   {
     "context": "vim_mode == visual",
     "bindings": {
-      "shift-s": ["vim::PushAddSurrounds", {}]
-    }
+      "shift-s": ["vim::PushAddSurrounds", {}],
+    },
   },
 
   {
     "context": "ProjectPanel && not_editing",
     "bindings": {
-      "`": "workspace::OpenInTerminal"
-    }
+      "`": "workspace::OpenInTerminal",
+    },
   },
   {
     "context": "AgentDiff",
     "bindings": {
-      "ctrl-k r": "agent::Reject"
-    }
+      "ctrl-k r": "agent::Reject",
+    },
   },
   {
     "context": "AcpThread",
     "unbind": {
-      "alt-shift-a": "agent::AllowOnce"
-    }
+      "alt-shift-a": "agent::AllowOnce",
+    },
   },
   {
     "context": "AcpThread",
     "bindings": {
-      "alt-shift-w": "agent::AllowOnce"
-    }
-  }
+      "alt-shift-w": "agent::AllowOnce",
+    },
+  },
 ]

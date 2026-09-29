@@ -1,0 +1,26 @@
+layout {
+    default_tab_template {
+        pane split_direction="vertical" {
+            pane size=32 borderless=true {
+                plugin location="file:~/.config/zellij/plugins/zellij-status-sidebar.wasm"
+            }
+            children
+        }
+
+        pane size=2 {
+            plugin location="status-bar"
+        }
+
+        pane size=1 {
+            plugin location="tab-bar"
+        }
+    }
+
+    tab name="zsh"
+
+    tab name="lazy" {
+        pane command="lazygit"
+    }
+
+    tab name="scratch"
+}
